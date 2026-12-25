@@ -1,0 +1,19 @@
+# Secrets & local configs (NEVER commit these)
+backend/src/main/resources/application-local.properties
+*.env
+.env.*
+
+# Java / Maven build output
+backend/target/
+*.jar
+*.war
+*.class
+
+# IntelliJ IDEA & VS Code local settings
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
