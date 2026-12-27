@@ -1,0 +1,11 @@
+package com.seatlock.backend.dto;
+
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import java.util.List;
+
+public record CreateBookingRequest(
+        @NotNull Long userId,
+        @NotNull Long eventId,
+        @NotEmpty List<String> seatNumbers
+) {}
