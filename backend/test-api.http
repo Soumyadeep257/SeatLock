@@ -1,0 +1,67 @@
+### 0a. Create Venue 1
+POST http://localhost:8081/api/venues
+Content-Type: application/json
+
+{
+  "name": "Salt Lake Stadium",
+  "city": "Kolkata",
+  "totalCapacity": 50
+}
+
+### 0b. Create Event 1 (auto-generates 20 seats: A1-D5)
+POST http://localhost:8081/api/events
+Content-Type: application/json
+
+{
+  "title": "Indie Rock Night",
+  "description": "Live concert",
+  "startTime": "2027-01-15T19:00:00",
+  "basePrice": 500.00,
+  "venueId": 1,
+  "rows": 4,
+  "seatsPerRow": 5,
+  "vipRows": 2
+}
+
+### 1. Lock Seat A1 (seatId = 1) for Event 1 (User 1)
+POST http://localhost:8081/api/events/1/seats/1/lock?userId=1
+Content-Type: application/json
+
+{
+  "eventId": 1,
+  "seatNumber": "A1",
+  "userId": 1
+}
+
+### 2. Book Seat A1 (with Idempotency-Key)
+POST http://localhost:8081/api/bookings
+Content-Type: application/json
+Idempotency-Key: req-test-001
+
+{
+  "userId": 1,
+  "eventId": 1,
+  "seatNumbers": ["A1"]
+}
+
+### 3. Retry the SAME request (Idempotency Check)
+POST http://localhost:8081/api/bookings
+Content-Type: application/json
+Idempotency-Key: req-test-001
+
+{
+  "userId": 1,
+  "eventId": 1,
+  "seatNumbers": ["A1"]
+}
+
+### 4. Try booking A1 with a NEW Idempotency-Key (Conflict Check)
+POST http://localhost:8081/api/bookings
+Content-Type: application/json
+Idempotency-Key: req-test-002
+
+{
+  "userId": 1,
+  "eventId": 1,
+  "seatNumbers": ["A1"]
+}
