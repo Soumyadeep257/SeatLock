@@ -65,3 +65,42 @@ Idempotency-Key: req-test-002
   "eventId": 1,
   "seatNumbers": ["A1"]
 }
+
+### 5. Register a real user (Public - should return 201 + JWT token)
+POST http://localhost:8081/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Soumyadeep",
+  "email": "soumyadeep@seatlock.com",
+  "password": "StrongPassword@123"
+}
+
+### 6. Login (Public - should return 200 + JWT token)
+POST http://localhost:8081/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "soumyadeep@seatlock.com",
+  "password": "StrongPassword@123"
+}
+
+### 7. Try locking Seat A2 WITHOUT a token (Protected - should return 403 Forbidden)
+POST http://localhost:8081/api/events/1/seats/2/lock?userId=2
+
+### 8. Lock Seat A2 WITH the JWT token (Protected - should return 200 OK)
+# Replace PASTE_JWT_HERE with the "token" value from #5 or #6
+POST http://localhost:8081/api/events/1/seats/2/lock?userId=2
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJzb3VteWFkZWVwQHNlYXRsb2NrLmNvbSIsInVzZXJJZCI6Miwicm9sZSI6IlVTRVIiLCJpYXQiOjE3OTg2NDg2NDUsImV4cCI6MTc5ODczNTA0NX0._0WArfAoboxPLccq-EUlVOaZBLENAc7_IfFQs-xuTANFmYytvNVabMqFnX4ynV_x
+
+### 9. Book Seat A2 WITH the JWT token (Protected - should return 201 Created)
+POST http://localhost:8081/api/bookings
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJzb3VteWFkZWVwQHNlYXRsb2NrLmNvbSIsInVzZXJJZCI6Miwicm9sZSI6IlVTRVIiLCJpYXQiOjE3OTg2NDg2NDUsImV4cCI6MTc5ODczNTA0NX0._0WArfAoboxPLccq-EUlVOaZBLENAc7_IfFQs-xuTANFmYytvNVabMqFnX4ynV_x
+Idempotency-Key: req-jwt-001
+
+{
+  "userId": 2,
+  "eventId": 1,
+  "seatNumbers": ["A2"]
+}
